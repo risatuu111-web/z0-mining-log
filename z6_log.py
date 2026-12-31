@@ -28,7 +28,7 @@ def bulat(x):
     return f"{x:,}".replace(",", ".")
 
 def jam(t):
-    return time.strftime("%H:%M:%S", time.localtime(t)) if t else "-"
+    return time.strftime("%H:%M:%S", time.gmtime(t + 7 * 3600)) if t else "-"
 
 def baca_log_laptop():
     """Ambil baris hashrate terakhir dari log-live.txt (kalau ada)."""
