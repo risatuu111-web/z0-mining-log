@@ -1,6 +1,6 @@
-=== LAPORAN MANCING KELUARGA - 2026-12-31 12:46:18 ===
+=== LAPORAN MANCING KELUARGA - 2026-12-31 12:58:11 ===
 
-Hari Thursday, 31 December 2026 - catatan memancing jam 12:46
+Hari Thursday, 31 December 2026 - catatan memancing jam 12:58
 
 --- CERITA: HASIL PANCINGAN ADI ---
 Adi dan ayah pergi memancing di kolak pak Umar.
@@ -12,18 +12,18 @@ Adi ingin mengumpulkan 1 gantang ikan. Tiap hari dapat 0.00000 gantang.
 Hari ini Adi belum turun ke kolak, jadi belum ada tangkapan.
 
 --- SOAL 2: JUAL IKAN, BELANJA ALAT SEKOLAH ---
-Adi menjual Udang hasil pancingan ke Bu. Bu memberi uang Rp 25.000.
-Harga Udang = Rp 5.000 per ekor. Terjual 2 ekor.
+Adi menjual Ikan Lele hasil pancingan ke Bu. Bu memberi uang Rp 35.000.
+Harga Ikan Lele = Rp 5.000 per ekor. Terjual 5 ekor.
 
 --- JAWABAN ---
-1) Total penjualan = 2 x Rp 5.000 = Rp 10.000
-2) Uang kembali    = Rp 25.000 - Rp 10.000 = Rp 15.000
+1) Total penjualan = 5 x Rp 5.000 = Rp 25.000
+2) Uang kembali    = Rp 35.000 - Rp 25.000 = Rp 10.000
 3) Ember Adi       = 0.00082193 gantang (gantang dihitung matang 7 hari, aturan kolak)
 
 --- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---
 Nama panggilan pemancing: z0wcevqb1f58jm1.rig1
 Kekuatan tarikan  : 0.00 ribu tarikan/detik (rata-rata)
-Air kolak         : 17497 juta tarikan/detik (jumlah semua pemancing)
+Air kolak         : 16683 juta tarikan/detik (jumlah semua pemancing)
 Bagian kolak utama: 2.522.8 ikan/hari (20% dari ikan yang dilepak)
 Di ember Adi      : 0.00082193 gantang (menunggu ditimbang 20.160 kali = 7 hari)
 ========================================
