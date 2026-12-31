@@ -1,6 +1,6 @@
-=== LAPORAN MANCING KELUARGA - 2026-12-31 19:27:46 ===
+=== LAPORAN MANCING KELUARGA - 2026-12-31 19:29:09 ===
 
-Hari Thursday, 31 December 2026 - catatan memancing jam 19:27
+Hari Thursday, 31 December 2026 - catatan memancing jam 19:29
 
 --- CERITA: HASIL PANCINGAN ADI ---
 Adi dan ayah pergi memancing di kolak pak Umar.
@@ -18,12 +18,12 @@ Jawab: 1 / 0,00053 = 1.904,1 hari lagi.
 Cek: 0,00053 x 1.904,1 = 1,00002 (mendekati 1).
 
 --- SOAL 3: JUAL IKAN, BELI ALAT SEKOLAH ---
-Adi menjual Ikan Mujair hasil pancingan. Harga 1 ekor Rp 500, terjual 4 ekor.
+Adi menjual Ikan Lele hasil pancingan. Harga 1 ekor Rp 500, terjual 5 ekor.
 Bu membayar dengan uang Rp 10.000.
 
 --- JAWABAN ---
-1) Total penjualan = 4 x Rp 500 = Rp 2.000
-2) Uang kembali    = Rp 10.000 - Rp 2.000 = Rp 8.000
+1) Total penjualan = 5 x Rp 500 = Rp 2.500
+2) Uang kembali    = Rp 10.000 - Rp 2.500 = Rp 7.500
 3) Ember Adi       = 0,00082193 gantang (matang 7 hari, aturan kolak)
 
 --- RINCIAN EMBER ADI (saldo di kolak) ---
@@ -52,18 +52,18 @@ Terakhir mancing  : jam 09:11:00
 
 --- RINCIAN KOLAK (pool QPoW) ---
 Algo              : qpow | protokol z0-pool/1 (QUIC, UDP) | port 7777
-Kekuatan air kolak: 16.908.097.116 tarikan/detik (16,91 miliar)
-Pemancing aktif   : 41 | pekerja: 57 | tangkapan 10 menit: 3.818
+Kekuatan air kolak: 17.050.761.189 tarikan/detik (17,05 miliar)
+Pemancing aktif   : 41 | pekerja: 57 | tangkapan 10 menit: 3.796
 Blok kolak        : kandidat 2 | konfirmasi 398 | matang 5.597 | yatim 217
 Biaya kolak       : 0.00% | payout tiap 120 detik | matang 20.160 blok (7 hari)
 Mode payout       : live | minimal ambil 1,00000000 gantang
-Tinggi blok       : 57.099 | target blok 30 detik | jaringan z0-main
-Total blok kolak  : 13.257 (matang 11.486) | total pemancing 81
+Tinggi blok       : 57.103 | target blok 30 detik | jaringan z0-main
+Total blok kolak  : 13.258 (matang 11.486) | total pemancing 82
 
 --- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---
 Nama panggilan pemancing: Pancing-01
 Kekuatan tarikan  : 0,00 ribu tarikan/detik (rata-rata)
-Air kolak         : 16,91 miliar tarikan/detik (jumlah semua pemancing)
+Air kolak         : 17,05 miliar tarikan/detik (jumlah semua pemancing)
 Bagian kolak utama: 2.522,8 ikan/hari (20% dari ikan yang dilepas)
 Di ember Adi      : 0,00082193 gantang (menunggu ditimbang 20.160 kali = 7 hari)
 ========================================
