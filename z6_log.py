@@ -62,7 +62,7 @@ def data_z0():
         rig = (w.get("rigs") or [{}])[0]
         if not avg_kh and rig.get("hashrate"):
             avg_kh = rig["hashrate"] / 1000.0   # H/s -> KH/s
-        if sh == "?" and rig.get("shares") is not None:
+        if rig.get("shares") is not None and (sh == "?" or rig["shares"] > int(sh.split()[0])):
             sh = f"{rig['shares']} tangkapan, 0 lepas"
         if rig.get("last_share"):
             potong.append(f"terakhir mancing jam {jam(rig['last_share'])}")
@@ -204,6 +204,7 @@ def laporan():
 def git_push():
     for cmd in (["git", "add", "log-laporan.txt"],
                 ["git", "commit", "-m", f"mancing {time.strftime('%Y-%m-%d %H:%M')}"],
+                ["git", "pull", "--rebase", "-X", "theirs", "origin", "main"],
                 ["git", "push"]):
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=DIR)
         if r.returncode != 0 and "nothing to commit" not in r.stdout:
