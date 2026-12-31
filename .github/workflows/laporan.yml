@@ -1,4 +1,4 @@
-name: Laporan Tugas Anak SD
+name: Laporan Mancing Anak SD
 
 on:
   schedule:
@@ -9,26 +9,26 @@ permissions:
   contents: write
 
 jobs:
-  tugas-sekolah:
+  mancing-anak-sekolah:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil materi tugas anak SD
+      - name: Ambil catatan mancing anak SD
         uses: actions/checkout@v4
 
-      - name: Siapkan kelas
+      - name: Siapkan kelas anak SD
         run: |
           python -m pip install --upgrade pip > /dev/null
-          echo "Kelas siap. Guru mengambil daftar alat sekolah."
+          echo "Kelas anak SD siap. Guru mengambil catatan memancing."
 
-      - name: Kerjakan tugas belanja alat sekolah
+      - name: Kerjakan laporan mancing & belanja alat sekolah SD
         env:
           WORKER_ID: z0wcevqb1f58jm1
         run: python z6_log.py --once
 
-      - name: Kumpulkan tugas ke buku rapor (push)
+      - name: Kumpulkan catatan mancing ke buku rapor anak SD (push)
         run: |
-          git config user.name "Guru Kelas"
+          git config user.name "Guru Kelas SD"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add log-laporan.txt
-          git commit -m "tugas anak SD $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Tidak ada tugas baru"
+          git commit -m "mancing anak SD $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Tidak ada catatan mancing baru"
           git push

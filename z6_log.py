@@ -26,7 +26,9 @@ def data_z0():
                 try:
                     a = ln.split("avg ")[1].split(",")[0]
                     up = ln.split("up ")[1].split("s)")[0]
-                    sh = ln.split("shares sent ")[1].split(" |")[0]
+                    raw = ln.split("shares sent ")[1].split(" |")[0]  # "19 ok 19 bad 0"
+                    p = raw.split()
+                    sh = f"{p[0]} tangkapan, {p[4]} lepas"
                     avg_kh = float(a.split()[0]) * (1000 if "MH/s" in a else 1)
                 except Exception:
                     pass
@@ -65,7 +67,7 @@ def laporan():
     L = []
     L.append(f"=== LAPORAN MANCING KELUARGA - {ts} ===")
     L.append("")
-    L.append(f"Hari {time.strftime('%A, %d %B %Y')} - catatan memancing ke-{int(time.time()//INTERVAL)}")
+    L.append(f"Hari {time.strftime('%A, %d %B %Y')} - catatan memancing jam {time.strftime('%H:%M')}")
     L.append("")
     L.append("--- CERITA: HASIL PANCINGAN ADI ---")
     L.append("Adi dan ayah pergi memancing di kolak pak Umar.")
@@ -80,7 +82,7 @@ def laporan():
         L.append("Hari ini Adi belum turun ke kolak, jadi belum ada tangkapan.")
     L.append("")
     L.append("--- SOAL 2: JUAL IKAN, BELANJA ALAT SEKOLAH ---")
-    L.append(f"Bu membeli {ikan} hasil pancingan Adi seharga {rupiah(bayar)}.")
+    L.append(f"Adi menjual {ikan} hasil pancingan ke Bu. Bu memberi uang {rupiah(bayar)}.")
     L.append(f"Harga {ikan} = {rupiah(harga)} per ekor. Terjual {jumlah} ekor.")
     L.append("")
     L.append("--- JAWABAN ---")
@@ -89,10 +91,10 @@ def laporan():
     L.append(f"3) Ember Adi       = {saldo:.8f} gantang (gantang dihitung matang 7 hari, aturan kolak)")
     L.append("")
     L.append("--- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---")
-    L.append(f"Pemancing         : {WORKER}.rig1")
+    L.append(f"Nama panggilan pemancing: {WORKER}.rig1")
     L.append(f"Kekuatan tarikan  : {avg_kh:.2f} ribu tarikan/detik (rata-rata)")
-    L.append(f"Air kolak         : {net:.2f} ribu-juta tarikan/detik (jumlah semua pemancing)")
-    L.append(f"Bagian kolak utama: {emisi:,.1f} ikan/hari (20% dari ikan yang dilepak)")
+    L.append(f"Air kolak         : {net*1000:.0f} juta tarikan/detik (jumlah semua pemancing)")
+    L.append(f"Bagian kolak utama: {emisi:,.1f} ikan/hari (20% dari ikan yang dilepak)".replace(",", "."))
     L.append(f"Di ember Adi      : {saldo:.8f} gantang (menunggu ditimbang 20.160 kali = 7 hari)")
     L.append("=" * 40)
     return "\n".join(L)
