@@ -1,29 +1,29 @@
-=== TUGAS ANAK SD: BELANJA BUKU & ALAT SEKOLAH - 2026-12-31 12:39:29 ===
+=== LAPORAN MANCING KELUARGA - 2026-12-31 19:43:48 ===
 
-Hari Thursday, 31 December 2026 - laporan ke-5995735
+Hari Thursday, 31 December 2026 - catatan memancing ke-5995736
 
---- CERITA: TABUNGAN UNTUK BELANJA SEKOLAH ---
-Adi menabung di celengan. Tabungan Adi sekarang 0.00082193 koin.
-Setiap hari Adi bisa menabung 0.00000 koin dari membantu tetangga
-(kerja 0 detik, hasil ? tugas).
+--- CERITA: HASIL PANCINGAN ADI ---
+Adi dan ayah pergi memancing di kolak pak Umar.
+Ember Adi sekarang tercatat 0.00082193 gantang (ikan yang sudah ditimbang).
+Hari ini Adi memancing selama 1092 detik dan mendapat 19 ok 19 bad 0 tangkapan.
 
---- SOAL 1: BERAPA LAMA MENABUNG? ---
-Adi ingin 1 koin penuh. Setiap hari dapat 0.00000 koin.
-Hari ini Adi belum bekerja, jadi belum menabung.
+--- SOAL 1: KAPAN PENUH 1 GANTANG? ---
+Adi ingin mengumpulkan 1 gantang ikan. Tiap hari dapat 0.01500 gantang.
+1 gantang / 0.01500 gantang per hari = 67 hari lagi.
 
---- SOAL 2: BELANJA ALAT SEKOLAH ---
-Ibu memberi uang Rp 15.000 untuk membeli Penghapus.
-Harga Penghapus = Rp 5.000 per buah. Adi membeli 2 buah.
+--- SOAL 2: JUAL IKAN, BELANJA ALAT SEKOLAH ---
+Bu membeli Ikan Mujair hasil pancingan Adi seharga Rp 15.000.
+Harga Ikan Mujair = Rp 2.000 per ekor. Terjual 3 ekor.
 
 --- JAWABAN ---
-1) Total belanja  = 2 x Rp 5.000 = Rp 10.000
-2) Uang kembali   = Rp 15.000 - Rp 10.000 = Rp 5.000
-3) Tabungan Adi   = 0.00082193 koin (koin matang 7 hari, aturan Z0)
+1) Total penjualan = 3 x Rp 2.000 = Rp 6.000
+2) Uang kembali    = Rp 15.000 - Rp 6.000 = Rp 9.000
+3) Ember Adi       = 0.00082193 gantang (gantang dihitung matang 7 hari, aturan kolak)
 
---- CATATAN GURU (data resmi, aturan Z0 tetap) ---
-Worker   : z0wcevqb1f58jm1.rig1
-Kekuatan : 0.00 KH/s (rata-rata)
-Jaringan : 17.48 GH/s
-Hadiah kelompok belajar QPoW: 2,522.8 koin/hari (20% dari hadiah)
-Saldo    : 0.00082193 Z0 (menunggu matang 20.160 blok = 7 hari)
+--- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---
+Pemancing         : z0wcevqb1f58jm1.rig1
+Kekuatan tarikan  : 100.40 ribu tarikan/detik (rata-rata)
+Air kolak         : 16.88 ribu-juta tarikan/detik (jumlah semua pemancing)
+Bagian kolak utama: 2,522.8 ikan/hari (20% dari ikan yang dilepak)
+Di ember Adi      : 0.00082193 gantang (menunggu ditimbang 20.160 kali = 7 hari)
 ========================================
