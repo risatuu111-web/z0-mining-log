@@ -116,8 +116,9 @@ def laporan():
     L.append("--- SOAL 2: BERAPA HARI KUMPUL 1 GANTANG? ---")
     L.append(f"Tiap hari Adi dapat {angka(dipakai, 5)} gantang ({sumber}).")
     if dipakai > 0:
-        L.append(f"Jawab: 1 / {angka(dipakai, 5)} = {angka(1/dipakai, 1)} hari lagi.")
-        L.append(f"Cek: {angka(dipakai, 5)} x {angka(dipakai * round(1/dipakai, 1), 5)} = {angka(dipakai * round(1/dipakai, 1), 5)} (mendekati 1).")
+        hari = round(1/dipakai, 1)
+        L.append(f"Jawab: 1 / {angka(dipakai, 5)} = {angka(hari, 1)} hari lagi.")
+        L.append(f"Cek: {angka(dipakai, 5)} x {angka(hari, 1)} = {angka(dipakai * hari, 5)} (mendekati 1).")
     else:
         L.append("Jawab: 0 gantang/hari, jadi 1 gantang belum bisa dihitung harinya.")
     L.append("")
