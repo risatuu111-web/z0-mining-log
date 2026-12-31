@@ -24,6 +24,12 @@ def angka(x, dec=2):
     s = f"{x:,.{dec}f}"
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
+def bulat(x):
+    return f"{x:,}".replace(",", ".")
+
+def jam(t):
+    return time.strftime("%H:%M:%S", time.localtime(t)) if t else "-"
+
 def baca_log_laptop():
     """Ambil baris hashrate terakhir dari log-live.txt (kalau ada)."""
     avg_kh, up, sh = 0.0, 0, "?"
@@ -45,19 +51,21 @@ def baca_log_laptop():
 def data_z0():
     """Logika Z0 asli (tidak diubah): hashrate, share, saldo, network, estimasi."""
     avg_kh, up, sh = baca_log_laptop()
+    w, st = {}, {}
     potong = []
+    saldo_atoms = 0
+    harian_nyata = 0.0
     try:
         w = get(f"https://pool.z0.network/api/miner/{WORKER}")
         b = w["balance"]
-        atoms = b["paid"] + b["payable"] + b["immature"] + (b["immature_next"] or 0)
-        saldo = atoms / 1e8
+        saldo_atoms = b["paid"] + b["payable"] + b["immature"] + (b["immature_next"] or 0)
         rig = (w.get("rigs") or [{}])[0]
         if not avg_kh and rig.get("hashrate"):
             avg_kh = rig["hashrate"] / 1000.0   # H/s -> KH/s
         if sh == "?" and rig.get("shares") is not None:
             sh = f"{rig['shares']} tangkapan, 0 lepas"
         if rig.get("last_share"):
-            potong.append(f"terakhir mancing jam {time.strftime('%H:%M', time.localtime(rig['last_share']))}")
+            potong.append(f"terakhir mancing jam {jam(rig['last_share'])}")
         kredit = w.get("credits") or []
         if len(kredit) >= 2:
             t0 = min(x["time"] for x in kredit)
@@ -66,10 +74,8 @@ def data_z0():
             total_z0 = sum(x["amount"] for x in kredit) / 1e8
             harian_nyata = total_z0 / span_hari
             potong.append(f"catatan {len(kredit)} tangkapan = {angka(total_z0, 8)} gantang selama {angka(span_hari, 3)} hari")
-        else:
-            harian_nyata = 0.0
     except Exception:
-        saldo, harian_nyata = 0.0, 0.0
+        pass
     try:
         st = get("https://pool.z0.network/api/stats")
         net = next(l for l in st["lanes"] if l["algo"] == "qpow")["hashrate"] / 1e9
@@ -77,14 +83,68 @@ def data_z0():
         net = 21.0
     emisi = 2522.8  # aturan Z0: 962 blok/hari x reward ~13.11 x 20% lane
     z0_day = avg_kh / 1e6 / net * emisi if avg_kh else 0.0
-    return avg_kh, up, sh, saldo, net, emisi, z0_day, harian_nyata, potong
+    return avg_kh, up, sh, saldo_atoms / 1e8, net, emisi, z0_day, harian_nyata, potong, w, st
 
 def rupiah(n):
     return "Rp " + angka(n, 0)
 
+def rincian(w, st, saldo):
+    """Bagian detail dari data pool (semua nyata)."""
+    L = []
+    b = w.get("balance") or {}
+    rig = (w.get("rigs") or [{}])[0]
+    kredit = w.get("credits") or []
+    lane = next((l for l in (st.get("lanes") or []) if l.get("algo") == "qpow"), {})
+    pay = st.get("payouts") or {}
+    blk = lane.get("blocks") or {}
+    z0 = st.get("z0") or {}
+    tot = st.get("totals") or {}
+
+    L.append("--- RINCIAN EMBER ADI (saldo di kolak) ---")
+    L.append(f"Total di ember     : {angka(saldo, 8)} gantang ({bulat(int(round(saldo*1e8)))} atom; 1 gantang = 100.000.000 atom)")
+    L.append(f"Sudah matang (paid): {angka(b.get('paid',0)/1e8, 8)} gantang")
+    L.append(f"Bisa diambil (payable): {angka(b.get('payable',0)/1e8, 8)} gantang")
+    L.append(f"Sedang ditimbang (immature): {angka(b.get('immature',0)/1e8, 8)} gantang")
+    L.append(f"Giliran berikut (immature_next): {angka((b.get('immature_next') or 0)/1e8, 8)} gantang")
+    L.append(f"Masih di dalam blok (in_block): {'ya' if b.get('in_block') else 'tidak'} | di jalan (in_flight): {b.get('in_flight', 0)}")
+    min_ambil = b.get("min_payout_atoms", 100000000) / 1e8
+    L.append(f"Minimal ambil      : {angka(min_ambil, 8)} gantang ({bulat(b.get('min_payout_atoms', 0))} atom)")
+    kurang = max(0.0, min_ambil - saldo)
+    L.append(f"Kurang untuk ambil : {angka(kurang, 8)} gantang")
+    L.append("")
+
+    L.append("--- RINCIAN TANGKAPAN (catatan kolak / credits) ---")
+    if kredit:
+        for i, x in enumerate(kredit, 1):
+            L.append(f"{i}. blok {x.get('height')} | jam {jam(x.get('time'))} | {bulat(x.get('amount',0))} atom = {angka(x.get('amount',0)/1e8, 8)} gantang | {x.get('state')}")
+        L.append(f"Total {len(kredit)} tangkapan = {bulat(sum(x.get('amount',0) for x in kredit))} atom = {angka(sum(x.get('amount',0) for x in kredit)/1e8, 8)} gantang")
+    else:
+        L.append("Belum ada catatan tangkapan.")
+    L.append("")
+
+    L.append("--- RINCIAN PANCINGAN ADI (rig) ---")
+    L.append(f"Nama pancingan    : {NAMA_PANCINGAN} ({rig.get('rig', '-')})")
+    L.append(f"Kekuatan sekarang : {angka(rig.get('hashrate',0)/1000.0, 2)} ribu tarikan/detik")
+    L.append(f"Kekuatan 1 jam    : {angka(rig.get('hashrate_1h',0)/1000.0, 2)} ribu tarikan/detik")
+    L.append(f"Tangkapan total   : {bulat(rig.get('shares',0))} | 10 menit terakhir: {bulat(rig.get('shares_10m',0))}")
+    L.append(f"Terakhir mancing  : jam {jam(rig.get('last_share',0))}")
+    L.append("")
+
+    L.append("--- RINCIAN KOLAK (pool QPoW) ---")
+    L.append(f"Algo              : {lane.get('algo','qpow')} | protokol {lane.get('protocol','z0-pool/1 (QUIC, UDP)')} | port {lane.get('port',7777)}")
+    L.append(f"Kekuatan air kolak: {bulat(int(lane.get('hashrate',0)))} tarikan/detik ({angka(lane.get('hashrate',0)/1e9, 2)} miliar)")
+    L.append(f"Pemancing aktif   : {bulat(lane.get('miners',0))} | pekerja: {bulat(lane.get('workers',0))} | tangkapan 10 menit: {bulat(lane.get('shares_10m',0))}")
+    L.append(f"Blok kolak        : kandidat {bulat(blk.get('candidate',0))} | konfirmasi {bulat(blk.get('confirmed',0))} | matang {bulat(blk.get('matured',0))} | yatim {bulat(blk.get('orphaned',0))}")
+    L.append(f"Biaya kolak       : { (st.get('pool') or {}).get('fee_ppm',0)/10000:.2f}% | payout tiap {pay.get('interval_secs',120)} detik | matang {bulat(pay.get('maturity_blocks',20160))} blok (7 hari)")
+    L.append(f"Mode payout       : {pay.get('mode','-')} | minimal ambil {angka(pay.get('min_payout_atoms',100000000)/1e8, 8)} gantang")
+    L.append(f"Tinggi blok       : {bulat(z0.get('height',0))} | target blok {z0.get('block_target_seconds',30)} detik | jaringan {(st.get('build') or {}).get('network','-')}")
+    L.append(f"Total blok kolak  : {bulat(tot.get('blocks',0))} (matang {bulat(tot.get('blocks_matured',0))}) | total pemancing {bulat(tot.get('miners',0))}")
+    L.append("")
+    return L
+
 def laporan():
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
-    avg_kh, up, sh, saldo, net, emisi, z0_day, harian_nyata, potong = data_z0()
+    avg_kh, up, sh, saldo, net, emisi, z0_day, harian_nyata, potong, w, st = data_z0()
 
     ember_rp = saldo * 10_000   # cerita: 1 gantang = Rp 10.000
     dipakai = z0_day if z0_day > 0 else harian_nyata
@@ -131,10 +191,11 @@ def laporan():
     L.append(f"2) Uang kembali    = {rupiah(bayar)} - {rupiah(total)} = {rupiah(kembali)}")
     L.append(f"3) Ember Adi       = {angka(saldo, 8)} gantang (matang 7 hari, aturan kolak)")
     L.append("")
+    L.extend(rincian(w, st, saldo))
     L.append("--- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---")
     L.append(f"Nama panggilan pemancing: {NAMA_PANCINGAN}")
     L.append(f"Kekuatan tarikan  : {angka(avg_kh, 2)} ribu tarikan/detik (rata-rata)")
-    L.append(f"Air kolak         : {angka(net*1000, 0)} juta tarikan/detik (jumlah semua pemancing)")
+    L.append(f"Air kolak         : {angka(net, 2)} miliar tarikan/detik (jumlah semua pemancing)")
     L.append(f"Bagian kolak utama: {angka(emisi, 1)} ikan/hari (20% dari ikan yang dilepas)")
     L.append(f"Di ember Adi      : {angka(saldo, 8)} gantang (menunggu ditimbang 20.160 kali = 7 hari)")
     L.append("=" * 40)
