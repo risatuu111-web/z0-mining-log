@@ -1,72 +1,73 @@
-=== LAPORAN MANCING KELUARGA - 2027-01-01 04:04:36 ===
+=== LAPORAN MANCING KELUARGA - 2027-01-01 01:25:16 ===
 
-Hari Friday, 01 January 2027 - catatan memancing jam 04:04
+Hari Friday, 01 January 2027 - catatan memancing jam 01:25
 
 --- CERITA: HASIL PANCINGAN ADI ---
 Adi dan ayah pergi memancing di kolak pak Umar.
-Ember Adi sekarang tercatat 0,00089142 gantang (ikan yang sudah ditimbang).
-Catatan tangkapan Adi: 406 tangkapan, 0 lepas.
-Catatan kolak: terakhir mancing jam 03:59:07; catatan 7 tangkapan = 0,00013444 gantang selama 0,583 hari.
+Ember Adi sekarang tercatat 0,00094790 gantang (ikan yang sudah ditimbang).
+Catatan tangkapan Adi: 425 tangkapan, 0 lepas.
+Catatan kolak: terakhir mancing jam 04:05:45; catatan 8 tangkapan = 0,00019092 gantang selama 0,614 hari.
 
 --- SOAL 1: BERAPA RUPIAH ISI EMBER ADI? ---
-Di ember ada 0,00089142 gantang. 1 gantang dihargai Rp 10.000.
-Jawab: 0,00089142 x Rp 10.000 = Rp 9
+Di ember ada 0,00094790 gantang. 1 gantang dihargai Rp 10.000.
+Jawab: 0,00094790 x Rp 10.000 = Rp 9
 
 --- SOAL 2: BERAPA HARI KUMPUL 1 GANTANG? ---
-Tiap hari Adi dapat 0,03703 gantang (kekuatan tarikan sekarang).
-Jawab: 1 / 0,03703 = 27,0 hari lagi.
-Cek: 0,03703 x 27,0 = 0,99989 (mendekati 1).
+Tiap hari Adi dapat 0,00031 gantang (catatan tangkapan nyata di kolak (miner sedang istirahat)).
+Jawab: 1 / 0,00031 = 3.213,9 hari lagi.
+Cek: 0,00031 x 3.213,9 = 1,00000 (mendekati 1).
 
 --- SOAL 3: JUAL IKAN, BELI ALAT SEKOLAH ---
-Adi menjual Ikan Mujair hasil pancingan. Harga 1 ekor Rp 500, terjual 3 ekor.
-Bu membayar dengan uang Rp 5.000.
+Adi menjual Ikan Nila hasil pancingan. Harga 1 ekor Rp 500, terjual 4 ekor.
+Bu membayar dengan uang Rp 10.000.
 
 --- JAWABAN ---
-1) Total penjualan = 3 x Rp 500 = Rp 1.500
-2) Uang kembali    = Rp 5.000 - Rp 1.500 = Rp 3.500
-3) Ember Adi       = 0,00089142 gantang (matang 7 hari, aturan kolak)
+1) Total penjualan = 4 x Rp 500 = Rp 2.000
+2) Uang kembali    = Rp 10.000 - Rp 2.000 = Rp 8.000
+3) Ember Adi       = 0,00094790 gantang (matang 7 hari, aturan kolak)
 
 --- RINCIAN EMBER ADI (saldo di kolak) ---
-Total di ember     : 0,00089142 gantang (89.142 atom; 1 gantang = 100.000.000 atom)
+Total di ember     : 0,00094790 gantang (94.790 atom; 1 gantang = 100.000.000 atom)
 Sudah matang (paid): 0,00000000 gantang
 Bisa diambil (payable): 0,00000000 gantang
-Sedang ditimbang (immature): 0,00013444 gantang
+Sedang ditimbang (immature): 0,00019092 gantang
 Giliran berikut (immature_next): 0,00075698 gantang
 Masih di dalam blok (in_block): ya | di jalan (in_flight): 0
 Minimal ambil      : 1,00000000 gantang (100.000.000 atom)
-Kurang untuk ambil : 0,99910858 gantang
+Kurang untuk ambil : 0,99905210 gantang
 
 --- RINCIAN TANGKAPAN (catatan kolak / credits) ---
-1. blok 57205 | jam 03:23:58 | 3.039 atom = 0,00003039 gantang | candidate
-2. blok 57191 | jam 03:16:12 | 2.215 atom = 0,00002215 gantang | candidate
-3. blok 57169 | jam 03:05:56 | 1.695 atom = 0,00001695 gantang | confirmed
-4. blok 55890 | jam 16:22:49 | 2.470 atom = 0,00002470 gantang | confirmed
-5. blok 55888 | jam 16:21:50 | 2.561 atom = 0,00002561 gantang | confirmed
-6. blok 55562 | jam 13:35:29 | 835 atom = 0,00000835 gantang | confirmed
-7. blok 55538 | jam 13:24:44 | 629 atom = 0,00000629 gantang | confirmed
-Total 7 tangkapan = 13.444 atom = 0,00013444 gantang
+1. blok 57299 | jam 04:08:19 | 5.648 atom = 0,00005648 gantang | confirmed
+2. blok 57205 | jam 03:23:58 | 3.039 atom = 0,00003039 gantang | confirmed
+3. blok 57191 | jam 03:16:12 | 2.215 atom = 0,00002215 gantang | confirmed
+4. blok 57169 | jam 03:05:56 | 1.695 atom = 0,00001695 gantang | confirmed
+5. blok 55890 | jam 16:22:49 | 2.470 atom = 0,00002470 gantang | confirmed
+6. blok 55888 | jam 16:21:50 | 2.561 atom = 0,00002561 gantang | confirmed
+7. blok 55562 | jam 13:35:29 | 835 atom = 0,00000835 gantang | confirmed
+8. blok 55538 | jam 13:24:44 | 629 atom = 0,00000629 gantang | confirmed
+Total 8 tangkapan = 19.092 atom = 0,00019092 gantang
 
 --- RINCIAN PANCINGAN ADI (rig) ---
 Nama pancingan    : Pancing-01 (rig1)
-Kekuatan sekarang : 213,21 ribu tarikan/detik
-Kekuatan 1 jam    : 184,22 ribu tarikan/detik
-Tangkapan total   : 389 | 10 menit terakhir: 61
-Terakhir mancing  : jam 03:59:07
+Kekuatan sekarang : 0,00 ribu tarikan/detik
+Kekuatan 1 jam    : 0,00 ribu tarikan/detik
+Tangkapan total   : 425 | 10 menit terakhir: 0
+Terakhir mancing  : jam 04:05:45
 
 --- RINCIAN KOLAK (pool QPoW) ---
 Algo              : qpow | protokol z0-pool/1 (QUIC, UDP) | port 7777
-Kekuatan air kolak: 13.111.695.215 tarikan/detik (13,11 miliar)
-Pemancing aktif   : 39 | pekerja: 49 | tangkapan 10 menit: 3.039
-Blok kolak        : kandidat 2 | konfirmasi 398 | matang 5.601 | yatim 217
+Kekuatan air kolak: 15.814.132.742 tarikan/detik (15,81 miliar)
+Pemancing aktif   : 34 | pekerja: 46 | tangkapan 10 menit: 3.061
+Blok kolak        : kandidat 1 | konfirmasi 397 | matang 5.608 | yatim 217
 Biaya kolak       : 0.00% | payout tiap 120 detik | matang 20.160 blok (7 hari)
 Mode payout       : live | minimal ambil 1,00000000 gantang
-Tinggi blok       : 57.290 | target blok 30 detik | jaringan z0-main
-Total blok kolak  : 13.286 (matang 11.496) | total pemancing 78
+Tinggi blok       : 57.822 | target blok 30 detik | jaringan z0-main
+Total blok kolak  : 13.353 (matang 11.520) | total pemancing 75
 
 --- CATATAN PAK UMAR PEMILIK KOLAK (data resmi, aturan kolak tetap) ---
 Nama panggilan pemancing: Pancing-01
-Kekuatan tarikan  : 192,47 ribu tarikan/detik (rata-rata)
-Air kolak         : 13,11 miliar tarikan/detik (jumlah semua pemancing)
+Kekuatan tarikan  : 0,00 ribu tarikan/detik (rata-rata)
+Air kolak         : 15,81 miliar tarikan/detik (jumlah semua pemancing)
 Bagian kolak utama: 2.522,8 ikan/hari (20% dari ikan yang dilepas)
-Di ember Adi      : 0,00089142 gantang (menunggu ditimbang 20.160 kali = 7 hari)
+Di ember Adi      : 0,00094790 gantang (menunggu ditimbang 20.160 kali = 7 hari)
 ========================================
