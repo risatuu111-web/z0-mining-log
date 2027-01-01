@@ -2,12 +2,13 @@
 Data resmi tetap dari pool Z0 (aturan Z0 tidak diubah), bahasa laporan: memancing.
 Jalan di laptop (baca log-live.txt) atau di GitHub Actions (baca API pool).
 Update tiap 5 menit -> log-laporan.txt -> push GitHub."""
-import os, subprocess, sys, time, json, urllib.request, random
+import os, subprocess, sys, time, json, urllib.request, random, csv
 sys.stdout.reconfigure(encoding="utf-8")
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(DIR, "log-live.txt")
 LAPORAN = os.path.join(DIR, "log-laporan.txt")
+SALDO_CSV = os.path.join(DIR, "catatan-saldo.csv")
 WORKER = "z0wcevqb1f58jm1"
 INTERVAL = 300  # 5 menit
 NAMA_PANCINGAN = "Pancing-01"   # nama cerita untuk worker rig1
@@ -142,9 +143,49 @@ def rincian(w, st, saldo):
     L.append("")
     return L
 
+def sulit_qpow():
+    try:
+        m = get("https://explorer.z0.network/api/page/mining")
+        a = next((x for x in m.get("algorithms", []) if x.get("family") == "qpow"), {})
+        return a.get("difficulty", 0)
+    except Exception:
+        return 0
+
+def catat_saldo(w):
+    """Catat saldo per jam UTC ke catatan-saldo.csv (satu baris per jam)."""
+    now = time.time()
+    jam = time.strftime("%Y-%m-%d %H", time.gmtime(now))
+    b = w.get("balance") or {}
+    saldo = (b.get("paid", 0) + b.get("payable", 0) + b.get("immature", 0) + (b.get("immature_next") or 0)) / 1e8
+    rig = (w.get("rigs") or [{}])[0]
+    mhs = rig.get("hashrate", 0) / 1e6
+    shares = rig.get("shares", 0)
+    start = int(now - (now % 3600))
+    kredit = [x for x in (w.get("credits") or []) if start <= x.get("time", 0) <= now]
+    blok = "|".join(f"{x.get('height')}:{x.get('amount', 0)/1e8:.8f}" for x in kredit)
+    rata = (sum(x.get("amount", 0) for x in kredit) / len(kredit) / 1e8) if kredit else 0.0
+    kolom = ["jam_utc", "saldo_z0", "tambah_z0", "hashrate_mhs", "shares", "sulit_qpow", "block_dapat", "hadiah_rata2_z0"]
+    rows = []
+    if os.path.exists(SALDO_CSV):
+        with open(SALDO_CSV, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    if rows and rows[-1].get("jam_utc") == jam:
+        rows.pop()
+    base = float(rows[-1]["saldo_z0"]) if rows else saldo
+    rows.append({
+        "jam_utc": jam, "saldo_z0": f"{saldo:.8f}", "tambah_z0": f"{saldo-base:.8f}",
+        "hashrate_mhs": f"{mhs:.2f}", "shares": shares, "sulit_qpow": f"{sulit_qpow():.0f}",
+        "block_dapat": blok, "hadiah_rata2_z0": f"{rata:.8f}",
+    })
+    with open(SALDO_CSV, "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=kolom)
+        wr.writeheader()
+        wr.writerows(rows)
+
 def laporan():
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
     avg_kh, up, sh, saldo, net, emisi, z0_day, harian_nyata, potong, w, st = data_z0()
+    catat_saldo(w)
 
     ember_rp = saldo * 10_000   # cerita: 1 gantang = Rp 10.000
     dipakai = z0_day if z0_day > 0 else harian_nyata
@@ -202,7 +243,7 @@ def laporan():
     return "\n".join(L)
 
 def git_push():
-    for cmd in (["git", "add", "log-laporan.txt"],
+    for cmd in (["git", "add", "log-laporan.txt", "catatan-saldo.csv"],
                 ["git", "commit", "-m", f"mancing {time.strftime('%Y-%m-%d %H:%M')}"],
                 ["git", "pull", "--rebase", "-X", "theirs", "origin", "main"],
                 ["git", "push"]):

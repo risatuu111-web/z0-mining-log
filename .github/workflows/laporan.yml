@@ -29,6 +29,6 @@ jobs:
         run: |
           git config user.name "Guru Kelas SD"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add log-laporan.txt
+          git add log-laporan.txt catatan-saldo.csv
           git commit -m "mancing anak SD $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Tidak ada catatan mancing baru"
           git push
