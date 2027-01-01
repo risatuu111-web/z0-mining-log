@@ -2,3 +2,14 @@
 miner/
 *.zip
 *.tar.gz
+backup/
+wallet/
+*.pdf
+log-live.txt
+log-live.out
+log-loop.out
+log-loop.err
+log-miner*.txt
+log-real*.txt
+log-proxy*.txt
+*.png
