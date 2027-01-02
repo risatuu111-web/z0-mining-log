@@ -34,6 +34,25 @@ def cuda_env():
     return env
 
 
+def _spin(label, enable=True):
+    """Return (tick, done) callbacks for a tiny tty spinner on stderr."""
+    if not enable or not sys.stderr.isatty():
+        return (lambda *a: None), (lambda *a: None)
+    frames = "|/-\\"
+    state = {"i": 0}
+
+    def tick(msg=None):
+        state["i"] = (state["i"] + 1) % len(frames)
+        sys.stderr.write(f"\r{frames[state['i']]} {msg or label} ")
+        sys.stderr.flush()
+
+    def done(msg=""):
+        sys.stderr.write("\r" + " " * (len(label) + 4) + "\r" + (msg + "\n" if msg else ""))
+        sys.stderr.flush()
+
+    return tick, done
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -57,10 +76,16 @@ def setup():
     tgz = os.path.join(ROOT, "miner", os.path.basename(TARBALL))
     if not os.path.isfile(tgz) or sha256(tgz) != SHA:
         print("download miner linux cuda ...", flush=True)
+        tick, done = _spin("download miner")
         req = urllib.request.Request(TARBALL, headers=UA)
         with urllib.request.urlopen(req, timeout=180) as r, open(tgz, "wb") as f:
+            total = int(r.headers.get("Content-Length") or 0)
+            got = 0
             while chunk := r.read(1 << 20):
                 f.write(chunk)
+                got += len(chunk)
+                tick(f"download miner {got/1048576:.1f}/{total/1048576:.1f} MB" if total else None)
+        done("download selesai")
     got = sha256(tgz)
     if got != SHA:
         sys.exit(f"sha256 salah: {got}")
