@@ -1,12 +1,18 @@
-"""z0 mining manager: setup | mine | report | test. Stdlib only."""
-import glob, hashlib, json, os, subprocess, sys, tarfile, time, urllib.request
+"""z0 one-shot miner manager (stdlib only).
+Satu perintah: curl -fsSL <raw x.py> | python3 - <z0w...|z01...> [rig]
+Command: (kosong)/start = setup+systemd sekali jalan | mine = foreground loop | report | test.
+"""
+import glob, hashlib, json, os, shutil, subprocess, sys, tarfile, time, urllib.request
 
 VER = "1.0.0"
 TARBALL = f"https://github.com/z0-Network/z0-Miner/releases/download/v{VER}/z0-miner-{VER}-linux-x86_64-cuda.tar.gz"
 SHA = "af9fc442acb8935dd372831641bd6851b2af92e7ea511e5e26353940740f040f"
-ROOT = os.path.dirname(os.path.abspath(__file__))
+RAW_X = "https://raw.githubusercontent.com/risatuu111-web/z0-mining-log/main/x.py"
+ROOT = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "/root/z0"
 MINER_DIR = os.path.join(ROOT, "miner", f"z0-miner-{VER}-linux-x86_64-cuda")
 MINER = os.path.join(MINER_DIR, "z0-miner")
+SELF = os.path.join(ROOT, "x.py")
+UNIT = "/etc/systemd/system/z0-miner.service"
 POOL_API = "https://pool.z0.network/api"
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -36,6 +42,13 @@ def sha256(path):
     return h.hexdigest()
 
 
+def save_self():
+    os.makedirs(ROOT, exist_ok=True)
+    if os.path.abspath(__file__) != os.path.abspath(SELF) or not os.path.isfile(SELF):
+        with urllib.request.urlopen(urllib.request.Request(RAW_X, headers=UA), timeout=60) as r, open(SELF, "wb") as f:
+            shutil.copyfileobj(r, f)
+
+
 def setup():
     if os.path.isfile(MINER) and os.access(MINER, os.X_OK):
         print(f"miner siap: {MINER}")
@@ -43,7 +56,7 @@ def setup():
     os.makedirs(os.path.dirname(MINER_DIR), exist_ok=True)
     tgz = os.path.join(ROOT, "miner", os.path.basename(TARBALL))
     if not os.path.isfile(tgz) or sha256(tgz) != SHA:
-        print("download miner linux cuda ...")
+        print("download miner linux cuda ...", flush=True)
         req = urllib.request.Request(TARBALL, headers=UA)
         with urllib.request.urlopen(req, timeout=180) as r, open(tgz, "wb") as f:
             while chunk := r.read(1 << 20):
@@ -58,8 +71,44 @@ def setup():
 
 
 def account_from_env():
-    acc = os.environ.get("Z0_WORKER_ID") or os.environ.get("Z0_ADDRESS") or ""
-    return acc.strip()
+    return (os.environ.get("Z0_WORKER_ID") or os.environ.get("Z0_ADDRESS") or "").strip()
+
+
+def write_unit(acc, rig):
+    return f"""[Unit]
+Description=z0 miner
+After=network-online.target
+Wants=network-online.target
+[Service]
+WorkingDirectory={ROOT}
+Environment=Z0_WORKER_ID={acc}
+Environment=Z0_WORKER={rig}
+ExecStart=/usr/bin/env python3 {SELF} mine
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+"""
+
+
+def start(acc, rig):
+    if not acc:
+        sys.exit("pakai: x.py <z0w...|z01...> [rig]")
+    save_self()
+    setup()
+    if os.path.isdir("/run/systemd/system") and os.geteuid() == 0:
+        with open(UNIT, "w") as f:
+            f.write(write_unit(acc, rig))
+        subprocess.call(["systemctl", "daemon-reload"])
+        subprocess.call(["systemctl", "enable", "--now", "z0-miner"])
+        print("systemd z0-miner aktif. cek: systemctl status z0-miner | journalctl -u z0-miner -f")
+        return
+    env = cuda_env()
+    env["Z0_WORKER_ID"] = acc
+    env["Z0_WORKER"] = rig
+    log = open(os.path.join(ROOT, "log-miner.txt"), "ab")
+    p = subprocess.Popen(["python3", SELF, "mine"], cwd=ROOT, env=env, stdout=log, stderr=log, start_new_session=True)
+    print(f"miner jalan di background pid {p.pid}. log: {os.path.join(ROOT, 'log-miner.txt')}")
 
 
 def mine():
@@ -112,9 +161,11 @@ def self_test():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    cmd = a[0] if a else "test"
-    if cmd == "setup":
-        setup()
+    if not a:
+        sys.exit("pakai: x.py <z0w...|z01...> [rig] | mine | report | test")
+    cmd = a[0]
+    if cmd == "start":
+        start(a[1] if len(a) > 1 else "", a[2] if len(a) > 2 else "rig1")
     elif cmd == "mine":
         mine()
     elif cmd == "report":
@@ -124,4 +175,4 @@ if __name__ == "__main__":
     elif cmd == "test":
         self_test()
     else:
-        sys.exit("pakai: setup | mine | report | test")
+        start(cmd, a[1] if len(a) > 1 else "rig1")
