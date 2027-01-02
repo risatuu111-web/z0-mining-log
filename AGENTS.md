@@ -40,3 +40,9 @@ Aturan:
 
 ## Batas
 - Ini proyek mining/wallet milik user. Tidak ada izin untuk menyerang layanan pihak ketiga (EcoHash, SafeTrade, pool, exchange). Tools hexstrike hanya untuk target milik sendiri atau yang punya authorization tertulis.
+
+## Lokal-first & skill (WAJIB)
+- Semua data proyek dikelola lokal di laptop ini; dilarang kirim/upload isi percakapan, file lokal, secret, `.env*`, atau hasil scan ke pihak ketiga.
+- Sebelum aksi operasional: muat skill panel `z0-miner-ops` (mining/Z0/GPU) atau `hexstrike-hacker` (recon/scan/CTF target sah).
+- Belajar semua topik boleh (edukasi), target tetap milik sendiri/lab/CTF/berizin; catat temuan di file lokal.
+- Aturan lengkap: `C:\Users\risat\Desktop\ATHO-xyz\AGENTS.md` dan `.opencode\skills\`. Lihat aturan root, bukan duplikat.
