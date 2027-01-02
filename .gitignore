@@ -1,4 +1,6 @@
 .env
+.env.ecohash
+.env.clore
 miner/
 *.zip
 *.tar.gz
